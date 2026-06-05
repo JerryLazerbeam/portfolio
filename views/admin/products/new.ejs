@@ -1,0 +1,63 @@
+<h1>New Product</h1>
+
+<form class="form-wrapper" action="<%= product ? '/admin/products/edit/' + product.id : '/admin/products/new' %>"
+    method="POST" enctype="multipart/form-data">
+
+    <label for="Name">Name</label>
+    <input type="text" id="Name" name="Name" placeholder="Enter name" value="<%= product ? product.name : '' %>"
+        maxlength="50" required>
+
+    <label for="Description">Description</label>
+    <textarea id="Description" name="Description" placeholder="Enter description"
+        required><%= product ? product.description : '' %></textarea>
+
+    <label for="image">Image</label>
+    <label for="image" class="btn2">Select File</label><span id="file-name">No file selected</span>
+    <input type="file" id="image" name="image" accept="image/png, image/jpeg" hidden>
+    <% if(product && product.image) { %>
+
+        <img src="<%= product.image %>" width="120">
+
+        <% } %>
+
+            <label for="sku">SKU</label>
+            <input type="text" id="sku" name="sku" placeholder="Enter SKU" value="<%= product ? product.sku : '' %>"
+                pattern="^[A-Z]{3}[0-9]{3}$" title="Format: AAA111" required>
+
+            <label for="Price">Price</label>
+            <input type="number" id="Price" name="Price" placeholder="Enter price"
+                value="<%= product ? product.price : '' %>" min="0" step="0.01" required>
+
+            <label for="publication_date">Publication date</label>
+            <input type="date" id="publication_date" name="publication_date"
+                value="<%= product ? product.publication_date : '' %>" required>
+
+
+            <button type="submit" class="btn2">Save</button>
+
+            <label for="category">
+                Category
+            </label>
+
+            <select name="category" id="category">
+
+                <option value="paintings">
+                    Paintings
+                </option>
+
+                <option value="drawings">
+                    Drawings
+                </option>
+
+                <option value="reproductions">
+                    Reproductions
+                </option>
+
+            </select>
+
+            <a href="/admin/logout">
+                Logout
+            </a>
+</form>
+
+<%- include('../partials/nav') %>

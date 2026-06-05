@@ -1,0 +1,32 @@
+<h1>Checkout</h1>
+
+<% cart.forEach(item=> { %>
+
+    <p>
+        <%= item.product.name %>
+            x
+            <%= item.quantity %>
+    </p>
+
+    <% }) %>
+
+        <h2>
+            Total: <%= total %> SEK
+        </h2>
+
+        <form action="/checkout" method="POST">
+
+    <label>Name</label>
+    <input type="text" name="name" required>
+
+    <label>Email</label>
+    <input type="email" name="email" required>
+
+    <label>Address</label>
+    <textarea name="address" required></textarea>
+
+    <button type="submit">
+        Place Order
+    </button>
+
+</form>

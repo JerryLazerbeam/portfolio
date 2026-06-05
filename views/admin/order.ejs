@@ -1,0 +1,51 @@
+<h1>
+    Order #<%= order.id %>
+</h1>
+<p>
+    Status:
+    <%= order.status %>
+</p>
+<% if(order.status === "Pending") { %>
+
+<form action="/admin/orders/<%= order.id %>/status" method="POST">
+    <button>
+        Mark Shipped
+    </button>
+</form>
+
+<% } %>
+<p>
+    <%= order.name %>
+</p>
+
+<p>
+    <%= order.email %>
+</p>
+
+<p>
+    <%= order.address %>
+</p>
+
+<hr>
+
+<% items.forEach(item=> { %>
+
+    <p>
+
+        <a href="/store/product/<%= item.slug %>">
+            <%= item.name %>
+        </a>
+
+        -
+
+        Quantity:
+        <%= item.quantity %>
+
+    </p>
+
+    <% }) %>
+
+        <h2>
+            Total: <%= order.total %> SEK
+        </h2>
+        <%- include('partials/nav') %>

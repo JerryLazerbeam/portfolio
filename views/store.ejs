@@ -1,0 +1,13 @@
+<html>
+    <head>
+        <title>Store</title>
+    </head>
+    <body>
+        <%- include('layout/header') %>
+        <% products.forEach(product => { %>
+
+    <%- include('components/product-card', { product }) %>
+
+<% }) %>
+    </body>
+</html>

@@ -1,0 +1,22 @@
+<body>
+    <%- include('layout/header') %>
+
+<h1>
+    <%= product.name %>
+</h1>
+
+<img src="<%= product.image %>" width="400">
+
+<p>
+    <%= product.description %>
+</p>
+
+<p>
+    <%= product.price %> SEK
+</p>
+<button id="add-to-cart"
+        data-id="<%= product.id %>">
+    Add to cart
+</button>
+</body> 
+<script src="/javascripts/product.js"></script>
